@@ -217,7 +217,7 @@ def run_local_serve(
         "command": cmd,
         "mounts": [{"source": str(model_path), "target": "/models"}],
         "network": "loopback",
-        "ports": [{"host_port": host_port, "container_port": 8000}],
+        "ports": [{"host": host_port, "container": 8000}],
         "shm_bytes": 2 * 1024**3,
     }
     res = resolve_gpu_resource(service, gpu_selector)
